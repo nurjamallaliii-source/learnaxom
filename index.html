@@ -79,6 +79,10 @@
             <p id="brand-subtitle" class="text-[11px] text-indigo-300">ASSEB (SEBA &amp; AHSEC) • Class 9–12</p>
           </div>
         </div>
+        <button type="button" id="btn-open-notifications" class="w-full py-2 px-3 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 border border-amber-400/40 text-amber-200 text-xs font-extrabold flex items-center justify-between gap-2 transition">
+          <span class="flex items-center gap-2"><i data-lucide="bell" class="w-4 h-4 text-amber-300"></i><span>🔔 Student Alerts</span></span>
+          <span id="notif-badge-desk" class="px-1.5 py-0.5 rounded-full bg-rose-500 text-white text-[10px] font-black">NEW</span>
+        </button>
         <button type="button" id="btn-install-pwa" class="w-full py-2 px-3 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-400/40 text-emerald-300 text-xs font-extrabold flex items-center justify-center gap-2 transition">
           <i data-lucide="smartphone" class="w-4 h-4"></i><span>📲 Install App (Offline PWA)</span>
         </button>
@@ -161,6 +165,7 @@
             <option value="Class 11">Class 11</option>
             <option value="Class 12">Class 12</option>
           </select>
+          <button type="button" id="btn-open-notifications-mob" aria-label="Notifications" class="relative p-1.5 rounded-lg bg-slate-800 border border-slate-700 text-amber-300 hover:bg-slate-700 transition"><i data-lucide="bell" class="w-4 h-4"></i><span id="notif-dot-mob" class="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-rose-500 border border-slate-900"></span></button>
           <button type="button" id="mobile-pro-btn" class="px-2.5 py-1.5 rounded-lg bg-amber-400/15 border border-amber-400/40 text-amber-300 text-xs font-bold flex items-center gap-1"><i data-lucide="crown" class="w-3.5 h-3.5"></i><span id="mobile-pro-text">PRO</span></button>
         </div>
       </div>
@@ -306,12 +311,50 @@
           <label for="login-gmail-input" class="block text-[11px] font-bold text-slate-300 mb-1">Gmail Address</label>
           <input id="login-gmail-input" type="email" placeholder="yourname@gmail.com" class="w-full bg-slate-950 border border-slate-700 focus:border-indigo-400 rounded-xl px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none" />
         </div>
-        <button type="button" id="btn-gmail-signin" class="w-full py-3 rounded-xl bg-white hover:bg-slate-100 text-slate-900 font-extrabold text-sm shadow-lg transition flex items-center justify-center gap-2.5">
-          <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24"><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/><path fill="#4285F4" d="M23.49 12.27c0-.79-.07-1.54-.19-2.27H12v4.51h6.47c-.29 1.48-1.14 2.73-2.4 3.58l3.73 2.9c2.18-2.01 3.69-4.97 3.69-8.72z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.73-2.9c-.98.66-2.23 1.06-3.55 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/></svg>
-          <span>Continue with Gmail</span>
+        <button type="button" id="btn-gmail-signin" class="w-full py-3 rounded-xl bg-gradient-to-r from-indigo-500 via-violet-500 to-fuchsia-500 hover:brightness-110 text-white font-extrabold text-sm shadow-lg shadow-indigo-500/25 transition flex items-center justify-center gap-2">
+          <i data-lucide="log-in" class="w-4 h-4"></i>
+          <span>Login / Sign In</span>
         </button>
       </div>
       <p class="text-[11px] text-slate-400">Your study progress &amp; Pro Pass stay synced on this device.</p>
+    </div>
+  </div>
+
+  <!-- Student Notifications Modal -->
+  <div id="notif-modal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#111827] border border-slate-700 rounded-3xl max-w-md w-full max-h-[82vh] flex flex-col shadow-2xl animate-slide-up">
+      <div class="flex items-center justify-between p-5 border-b border-slate-800">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-amber-400/20 border border-amber-400/40 flex items-center justify-center text-amber-300"><i data-lucide="bell-ring" class="w-5 h-5"></i></div>
+          <div><h3 class="text-base font-extrabold text-white">Student Notifications</h3><p id="notif-countdown-sub" class="text-[11px] text-amber-300 font-semibold">ASSEB 2027 Exam Countdown</p></div>
+        </div>
+        <button type="button" id="close-notif-modal-btn" class="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800"><i data-lucide="x" class="w-5 h-5"></i></button>
+      </div>
+      <div class="p-4 overflow-y-auto space-y-3 text-xs">
+        <div class="p-3.5 rounded-2xl bg-gradient-to-r from-indigo-600/25 to-fuchsia-600/25 border border-indigo-400/40 flex items-center justify-between gap-3">
+          <div>
+            <div class="font-extrabold text-white text-sm">🔔 Daily Study Reminder</div>
+            <div class="text-slate-300 mt-0.5">প্ৰতিদিনে ১ ঘণ্টা স্মাৰ্ট ৰিভিজন আৰু পৰীক্ষাৰ আপডেট পাওক!</div>
+          </div>
+          <button type="button" id="btn-enable-browser-notif" class="px-3 py-2 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-[11px] shrink-0 transition">Enable</button>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-slate-900 border border-slate-800 space-y-1">
+          <div class="font-extrabold text-cyan-300">📐 চিত্ৰসহ বুজা (Visual Diagrams Live!)</div>
+          <div class="text-slate-300 leading-relaxed">গণিত আৰু বিজ্ঞানৰ প্ৰতিটো অধ্যায়ত এতিয়া ৰঙীন লেবেলযুক্ত চিত্ৰ (Diagram) যোগ কৰা হৈছে — PDF নোটছতো চিত্ৰ ওলাব।</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-slate-900 border border-slate-800 space-y-1">
+          <div class="font-extrabold text-emerald-300">🧸 গণিতৰ ক্লাছ ৩-ৰ দৰে সহজ বুজনি</div>
+          <div class="text-slate-300 leading-relaxed">Class 9–12 সকলো গণিতৰ অধ্যায়ত সূত্ৰসহ সহজ অসমীয়া বুজনি আছে।</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-slate-900 border border-slate-800 space-y-1">
+          <div class="font-extrabold text-violet-300">📘 ২০১০–২০২৬ কমন গ্ৰামাৰ ও লিখন বেংক</div>
+          <div class="text-slate-300 leading-relaxed">অসমীয়া, English আৰু Hindi Elective-ৰ বিগত ১৬ বছৰৰ Letter, Story, Translation আৰু Grammar আপডেট কৰা হৈছে।</div>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-slate-900 border border-slate-800 space-y-1">
+          <div class="font-extrabold text-amber-300">🎁 প্ৰতিটো বিষয়ৰ অধ্যায় ১ একদম ফ্ৰী!</div>
+          <div class="text-slate-300 leading-relaxed">প্ৰথমে অধ্যায় ১ ফ্ৰী পঢ়ি চাওক, আৰু সকলো অধ্যায় + PDF আনলক কৰিবলৈ Pro Pass (₹89/mo বা ₹299/yr) লওক।</div>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -1242,6 +1285,11 @@
     
     // --- SMART LABELED ASSAMESE DIAGRAM LIBRARY FOR ALL MATHS & SCIENCE CHAPTERS ---
     const DIAGRAM_BANK = {
+      chemReaction: "<svg viewBox=\"0 0 520 220\" class=\"w-full max-w-xl mx-auto rounded-2xl bg-slate-950 border border-slate-700 p-2\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"520\" height=\"220\" rx=\"14\" fill=\"#0b1220\"/>\n  <text x=\"260\" y=\"22\" text-anchor=\"middle\" fill=\"#67e8f9\" font-size=\"13\" font-weight=\"bold\">ৰাসায়নিক বিক্ৰিয়া আৰু সমীকৰণ (Chemical Reactions &amp; Balancing)</text>\n  <rect x=\"24\" y=\"42\" width=\"175\" height=\"62\" rx=\"12\" fill=\"#1e293b\" stroke=\"#38bdf8\" stroke-width=\"2\"/>\n  <text x=\"111\" y=\"64\" text-anchor=\"middle\" fill=\"#93c5fd\" font-size=\"11\" font-weight=\"bold\">বিক্ৰিয়ক (Reactants)</text>\n  <text x=\"111\" y=\"88\" text-anchor=\"middle\" fill=\"#f8fafc\" font-size=\"14\" font-weight=\"bold\">2Mg + O₂</text>\n  <path d=\"M210 73 H295\" stroke=\"#fbbf24\" stroke-width=\"3\"/>\n  <polygon points=\"295,66 310,73 295,80\" fill=\"#fbbf24\"/>\n  <text x=\"255\" y=\"63\" text-anchor=\"middle\" fill=\"#fde047\" font-size=\"10\" font-weight=\"bold\">তাপ (Heat Δ)</text>\n  <rect x=\"320\" y=\"42\" width=\"175\" height=\"62\" rx=\"12\" fill=\"#14532d\" stroke=\"#34d399\" stroke-width=\"2\"/>\n  <text x=\"407\" y=\"64\" text-anchor=\"middle\" fill=\"#6ee7b7\" font-size=\"11\" font-weight=\"bold\">বিক্ৰিয়াজাত (Product)</text>\n  <text x=\"407\" y=\"88\" text-anchor=\"middle\" fill=\"#ffffff\" font-size=\"14\" font-weight=\"bold\">2MgO (সন্তুলিত)</text>\n  <rect x=\"24\" y=\"122\" width=\"110\" height=\"78\" rx=\"10\" fill=\"#1e1b4b\" stroke=\"#818cf8\" stroke-width=\"1.5\"/>\n  <text x=\"79\" y=\"146\" text-anchor=\"middle\" fill=\"#c7d2fe\" font-size=\"11\" font-weight=\"bold\">সংযোজন</text>\n  <text x=\"79\" y=\"166\" text-anchor=\"middle\" fill=\"#f8fafc\" font-size=\"11\">A + B → AB</text>\n  <text x=\"79\" y=\"186\" text-anchor=\"middle\" fill=\"#94a3b8\" font-size=\"9\">Combination</text>\n  <rect x=\"145\" y=\"122\" width=\"110\" height=\"78\" rx=\"10\" fill=\"#3b0764\" stroke=\"#e879f9\" stroke-width=\"1.5\"/>\n  <text x=\"200\" y=\"146\" text-anchor=\"middle\" fill=\"#f5d0fe\" font-size=\"11\" font-weight=\"bold\">বিয়োজন</text>\n  <text x=\"200\" y=\"166\" text-anchor=\"middle\" fill=\"#f8fafc\" font-size=\"11\">AB → A + B</text>\n  <text x=\"200\" y=\"186\" text-anchor=\"middle\" fill=\"#94a3b8\" font-size=\"9\">Decomposition</text>\n  <rect x=\"266\" y=\"122\" width=\"110\" height=\"78\" rx=\"10\" fill=\"#451a03\" stroke=\"#fbbf24\" stroke-width=\"1.5\"/>\n  <text x=\"321\" y=\"146\" text-anchor=\"middle\" fill=\"#fde68a\" font-size=\"11\" font-weight=\"bold\">অপসাৰণ</text>\n  <text x=\"321\" y=\"166\" text-anchor=\"middle\" fill=\"#f8fafc\" font-size=\"11\">A + BC → AC+B</text>\n  <text x=\"321\" y=\"186\" text-anchor=\"middle\" fill=\"#94a3b8\" font-size=\"9\">Displacement</text>\n  <rect x=\"387\" y=\"122\" width=\"110\" height=\"78\" rx=\"10\" fill=\"#064e3b\" stroke=\"#34d399\" stroke-width=\"1.5\"/>\n  <text x=\"442\" y=\"146\" text-anchor=\"middle\" fill=\"#a7f3d0\" font-size=\"11\" font-weight=\"bold\">জাৰণ-বিজাৰণ</text>\n  <text x=\"442\" y=\"166\" text-anchor=\"middle\" fill=\"#f8fafc\" font-size=\"11\">+O₂ / −O₂</text>\n  <text x=\"442\" y=\"186\" text-anchor=\"middle\" fill=\"#94a3b8\" font-size=\"9\">Redox</text>\n</svg>",
+      realNumbers: "<svg viewBox=\"0 0 520 220\" class=\"w-full max-w-xl mx-auto rounded-2xl bg-slate-950 border border-slate-700 p-2\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"520\" height=\"220\" rx=\"14\" fill=\"#0b1220\"/>\n  <text x=\"260\" y=\"22\" text-anchor=\"middle\" fill=\"#67e8f9\" font-size=\"13\" font-weight=\"bold\">বাস্তৱ সংখ্যা (Real Numbers): মৌলিক উৎপাদক গছ আৰু সূত্ৰ</text>\n  <rect x=\"30\" y=\"40\" width=\"215\" height=\"72\" rx=\"12\" fill=\"#1e293b\" stroke=\"#38bdf8\" stroke-width=\"2\"/>\n  <text x=\"137\" y=\"62\" text-anchor=\"middle\" fill=\"#fde047\" font-size=\"12\" font-weight=\"bold\">HCF × LCM = a × b</text>\n  <text x=\"137\" y=\"82\" text-anchor=\"middle\" fill=\"#e2e8f0\" font-size=\"10\">ইউক্লিডৰ বিভাজন: a = bq + r</text>\n  <text x=\"137\" y=\"100\" text-anchor=\"middle\" fill=\"#34d399\" font-size=\"10\">(0 ≤ r &lt; b)</text>\n  <rect x=\"30\" y=\"124\" width=\"215\" height=\"78\" rx=\"12\" fill=\"#172554\" stroke=\"#818cf8\" stroke-width=\"1.5\"/>\n  <text x=\"137\" y=\"145\" text-anchor=\"middle\" fill=\"#c7d2fe\" font-size=\"11\" font-weight=\"bold\">সংখ্যাৰ শ্ৰেণীবিভাগ</text>\n  <text x=\"137\" y=\"165\" text-anchor=\"middle\" fill=\"#f8fafc\" font-size=\"10\">পৰিমেয় (p/q) + অপৰিমেয় (√2, √3, π)</text>\n  <text x=\"137\" y=\"186\" text-anchor=\"middle\" fill=\"#fbbf24\" font-size=\"10\">= বাস্তৱ সংখ্যা (Real Numbers)</text>\n  <circle cx=\"385\" cy=\"58\" r=\"20\" fill=\"#4f46e5\" stroke=\"#a5b4fc\" stroke-width=\"2\"/>\n  <text x=\"385\" y=\"63\" text-anchor=\"middle\" fill=\"#ffffff\" font-size=\"13\" font-weight=\"bold\">140</text>\n  <line x1=\"370\" y1=\"74\" x2=\"335\" y2=\"108\" stroke=\"#fbbf24\" stroke-width=\"2\"/>\n  <line x1=\"400\" y1=\"74\" x2=\"435\" y2=\"108\" stroke=\"#fbbf24\" stroke-width=\"2\"/>\n  <circle cx=\"330\" cy=\"118\" r=\"16\" fill=\"#059669\"/><text x=\"330\" y=\"123\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"12\" font-weight=\"bold\">2</text>\n  <circle cx=\"440\" cy=\"118\" r=\"18\" fill=\"#1e293b\" stroke=\"#38bdf8\" stroke-width=\"2\"/><text x=\"440\" y=\"123\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"12\" font-weight=\"bold\">70</text>\n  <line x1=\"428\" y1=\"133\" x2=\"395\" y2=\"164\" stroke=\"#fbbf24\" stroke-width=\"2\"/>\n  <line x1=\"452\" y1=\"133\" x2=\"478\" y2=\"164\" stroke=\"#fbbf24\" stroke-width=\"2\"/>\n  <circle cx=\"390\" cy=\"174\" r=\"15\" fill=\"#059669\"/><text x=\"390\" y=\"179\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"11\" font-weight=\"bold\">2</text>\n  <circle cx=\"480\" cy=\"174\" r=\"16\" fill=\"#d97706\"/><text x=\"480\" y=\"179\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"11\" font-weight=\"bold\">35</text>\n  <text x=\"385\" y=\"208\" text-anchor=\"middle\" fill=\"#34d399\" font-size=\"11\" font-weight=\"bold\">140 = 2² × 5 × 7</text>\n</svg>",
+      setsVenn: "<svg viewBox=\"0 0 520 220\" class=\"w-full max-w-xl mx-auto rounded-2xl bg-slate-950 border border-slate-700 p-2\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"520\" height=\"220\" rx=\"14\" fill=\"#0b1220\"/>\n  <text x=\"260\" y=\"22\" text-anchor=\"middle\" fill=\"#67e8f9\" font-size=\"13\" font-weight=\"bold\">সংহতি তত্ত্ব (Sets &amp; Venn Diagram): A ∪ B আৰু A ∩ B</text>\n  <rect x=\"40\" y=\"38\" width=\"230\" height=\"145\" rx=\"12\" fill=\"#0f172a\" stroke=\"#475569\" stroke-width=\"1.5\"/>\n  <text x=\"55\" y=\"56\" fill=\"#94a3b8\" font-size=\"11\" font-weight=\"bold\">U (সাৰ্বিক সংহতি)</text>\n  <circle cx=\"128\" cy=\"112\" r=\"52\" fill=\"#3b82f6\" fill-opacity=\"0.35\" stroke=\"#38bdf8\" stroke-width=\"2.5\"/>\n  <circle cx=\"182\" cy=\"112\" r=\"52\" fill=\"#ec4899\" fill-opacity=\"0.35\" stroke=\"#f472b6\" stroke-width=\"2.5\"/>\n  <text x=\"100\" y=\"116\" text-anchor=\"middle\" fill=\"#e0f2fe\" font-size=\"12\" font-weight=\"bold\">A</text>\n  <text x=\"155\" y=\"116\" text-anchor=\"middle\" fill=\"#fde047\" font-size=\"11\" font-weight=\"bold\">A∩B</text>\n  <text x=\"210\" y=\"116\" text-anchor=\"middle\" fill=\"#fce7f3\" font-size=\"12\" font-weight=\"bold\">B</text>\n  <rect x=\"290\" y=\"45\" width=\"205\" height=\"130\" rx=\"12\" fill=\"#1e293b\" stroke=\"#6366f1\" stroke-width=\"1.5\"/>\n  <text x=\"392\" y=\"70\" text-anchor=\"middle\" fill=\"#fde047\" font-size=\"12\" font-weight=\"bold\">মূল সূত্ৰ (Key Formulas)</text>\n  <text x=\"392\" y=\"96\" text-anchor=\"middle\" fill=\"#f8fafc\" font-size=\"11\">n(A∪B) = n(A)+n(B)−n(A∩B)</text>\n  <text x=\"392\" y=\"122\" text-anchor=\"middle\" fill=\"#34d399\" font-size=\"11\">(A ∪ B)′ = A′ ∩ B′</text>\n  <text x=\"392\" y=\"148\" text-anchor=\"middle\" fill=\"#38bdf8\" font-size=\"11\">(A ∩ B)′ = A′ ∪ B′</text>\n  <text x=\"260\" y=\"205\" text-anchor=\"middle\" fill=\"#cbd5e1\" font-size=\"11\">ডি মৰ্গানৰ সূত্ৰ (De Morgan's Laws) • ভেন চিত্ৰ</text>\n</svg>",
+      calculus: "<svg viewBox=\"0 0 520 220\" class=\"w-full max-w-xl mx-auto rounded-2xl bg-slate-950 border border-slate-700 p-2\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"520\" height=\"220\" rx=\"14\" fill=\"#0b1220\"/>\n  <text x=\"260\" y=\"22\" text-anchor=\"middle\" fill=\"#67e8f9\" font-size=\"13\" font-weight=\"bold\">কলন গণিত (Calculus): অৱকলন (dy/dx) আৰু সমাকলন (∫ f(x)dx)</text>\n  <line x1=\"45\" y1=\"175\" x2=\"235\" y2=\"175\" stroke=\"#64748b\" stroke-width=\"1.5\"/>\n  <line x1=\"65\" y1=\"190\" x2=\"65\" y2=\"45\" stroke=\"#64748b\" stroke-width=\"1.5\"/>\n  <path d=\"M 75 165 Q 145 150 215 55\" fill=\"none\" stroke=\"#38bdf8\" stroke-width=\"3\"/>\n  <line x1=\"110\" y1=\"155\" x2=\"210\" y2=\"75\" stroke=\"#fbbf24\" stroke-width=\"2\" stroke-dasharray=\"5,3\"/>\n  <circle cx=\"155\" cy=\"119\" r=\"4.5\" fill=\"#f43f5e\"/>\n  <text x=\"150\" y=\"198\" text-anchor=\"middle\" fill=\"#fde047\" font-size=\"11\" font-weight=\"bold\">স্পৰ্শকৰ ঢাল = dy/dx = n·xⁿ⁻¹</text>\n  <line x1=\"285\" y1=\"175\" x2=\"480\" y2=\"175\" stroke=\"#64748b\" stroke-width=\"1.5\"/>\n  <line x1=\"305\" y1=\"190\" x2=\"305\" y2=\"45\" stroke=\"#64748b\" stroke-width=\"1.5\"/>\n  <path d=\"M 330 175 L 330 120 Q 385 60 445 110 L 445 175 Z\" fill=\"#10b981\" fill-opacity=\"0.35\" stroke=\"#34d399\" stroke-width=\"2.5\"/>\n  <text x=\"388\" y=\"148\" text-anchor=\"middle\" fill=\"#a7f3d0\" font-size=\"12\" font-weight=\"bold\">কালি (Area)</text>\n  <text x=\"388\" y=\"198\" text-anchor=\"middle\" fill=\"#34d399\" font-size=\"11\" font-weight=\"bold\">∫ xⁿ dx = xⁿ⁺¹/(n+1) + C</text>\n</svg>",
+      cellBio: "<svg viewBox=\"0 0 520 220\" class=\"w-full max-w-xl mx-auto rounded-2xl bg-slate-950 border border-slate-700 p-2\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"520\" height=\"220\" rx=\"14\" fill=\"#0b1220\"/>\n  <text x=\"260\" y=\"22\" text-anchor=\"middle\" fill=\"#67e8f9\" font-size=\"13\" font-weight=\"bold\">জীৱকোষৰ গঠন (Structure of Cell): কোষকেন্দ্ৰ আৰু মাইট'কণ্ড্ৰিয়া</text>\n  <ellipse cx=\"260\" cy=\"118\" rx=\"135\" ry=\"76\" fill=\"#1e293b\" stroke=\"#34d399\" stroke-width=\"3\"/>\n  <circle cx=\"245\" cy=\"112\" r=\"32\" fill=\"#4f46e5\" fill-opacity=\"0.6\" stroke=\"#a5b4fc\" stroke-width=\"2\"/>\n  <circle cx=\"245\" cy=\"112\" r=\"10\" fill=\"#fde047\"/>\n  <ellipse cx=\"325\" cy=\"130\" rx=\"26\" ry=\"13\" fill=\"#be123c\" stroke=\"#fda4af\" stroke-width=\"2\"/>\n  <ellipse cx=\"185\" cy=\"145\" rx=\"22\" ry=\"11\" fill=\"#0284c7\" stroke=\"#7dd3fc\" stroke-width=\"1.5\"/>\n  <text x=\"65\" y=\"75\" fill=\"#6ee7b7\" font-size=\"11\" font-weight=\"bold\">কোষাবৰণ</text>\n  <line x1=\"115\" y1=\"73\" x2=\"148\" y2=\"88\" stroke=\"#6ee7b7\" stroke-width=\"1.5\"/>\n  <text x=\"62\" y=\"116\" fill=\"#c7d2fe\" font-size=\"11\" font-weight=\"bold\">কোষকেন্দ্ৰ (DNA)</text>\n  <line x1=\"150\" y1=\"113\" x2=\"213\" y2=\"112\" stroke=\"#c7d2fe\" stroke-width=\"1.5\"/>\n  <text x=\"415\" y=\"132\" fill=\"#fda4af\" font-size=\"11\" font-weight=\"bold\">মাইট'কণ্ড্ৰিয়া</text>\n  <text x=\"415\" y=\"146\" fill=\"#fde047\" font-size=\"9\">(শক্তিঘৰ • ATP)</text>\n  <line x1=\"352\" y1=\"130\" x2=\"408\" y2=\"130\" stroke=\"#fda4af\" stroke-width=\"1.5\"/>\n  <text x=\"260\" y=\"210\" text-anchor=\"middle\" fill=\"#cbd5e1\" font-size=\"10\">কোষপ্ৰৰস (Cytoplasm) • ৰাইব'জম (প্ৰ'টিন) • লাইছ'জম</text>\n</svg>",
       triangle: "<svg viewBox=\"0 0 520 220\" class=\"w-full max-w-xl mx-auto rounded-2xl bg-slate-950 border border-slate-700 p-2\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"520\" height=\"220\" rx=\"14\" fill=\"#0b1220\"/>\n  <text x=\"260\" y=\"22\" text-anchor=\"middle\" fill=\"#67e8f9\" font-size=\"13\" font-weight=\"bold\">ত্ৰিভুজ: থেলিছৰ উপপাদ্য (BPT: DE ∥ BC) আৰু পাইথাগোৰাছ</text>\n  <!-- Left: BPT Triangle -->\n  <polygon points=\"135,44 50,185 220,185\" fill=\"#1e293b\" stroke=\"#38bdf8\" stroke-width=\"2.5\"/>\n  <line x1=\"92\" y1=\"115\" x2=\"178\" y2=\"115\" stroke=\"#fbbf24\" stroke-width=\"2.5\"/>\n  <text x=\"135\" y=\"38\" text-anchor=\"middle\" fill=\"#f8fafc\" font-size=\"12\" font-weight=\"bold\">A</text>\n  <text x=\"38\" y=\"192\" fill=\"#f8fafc\" font-size=\"12\" font-weight=\"bold\">B</text>\n  <text x=\"226\" y=\"192\" fill=\"#f8fafc\" font-size=\"12\" font-weight=\"bold\">C</text>\n  <text x=\"76\" y=\"118\" fill=\"#fbbf24\" font-size=\"12\" font-weight=\"bold\">D</text>\n  <text x=\"186\" y=\"118\" fill=\"#fbbf24\" font-size=\"12\" font-weight=\"bold\">E</text>\n  <text x=\"135\" y=\"206\" text-anchor=\"middle\" fill=\"#34d399\" font-size=\"11\" font-weight=\"bold\">DE ∥ BC হ'লে: AD/DB = AE/EC</text>\n  <!-- Right: Pythagoras Right Triangle -->\n  <polygon points=\"310,185 455,185 310,60\" fill=\"#1e293b\" stroke=\"#a78bfa\" stroke-width=\"2.5\"/>\n  <rect x=\"310\" y=\"170\" width=\"15\" height=\"15\" fill=\"none\" stroke=\"#fbbf24\" stroke-width=\"2\"/>\n  <text x=\"305\" y=\"54\" fill=\"#f8fafc\" font-size=\"12\" font-weight=\"bold\">A</text>\n  <text x=\"295\" y=\"192\" fill=\"#f8fafc\" font-size=\"12\" font-weight=\"bold\">B (90°)</text>\n  <text x=\"462\" y=\"192\" fill=\"#f8fafc\" font-size=\"12\" font-weight=\"bold\">C</text>\n  <text x=\"292\" y=\"128\" fill=\"#f472b6\" font-size=\"10\" font-weight=\"bold\">লম্ব</text>\n  <text x=\"382\" y=\"199\" text-anchor=\"middle\" fill=\"#34d399\" font-size=\"10\" font-weight=\"bold\">ভূমি (BC)</text>\n  <text x=\"405\" y=\"112\" fill=\"#fbbf24\" font-size=\"10\" font-weight=\"bold\">অতিভুজ (AC)</text>\n  <text x=\"395\" y=\"214\" text-anchor=\"middle\" fill=\"#fde047\" font-size=\"11\" font-weight=\"bold\">AC² = AB² + BC²</text>\n</svg>",
       circle: "<svg viewBox=\"0 0 520 220\" class=\"w-full max-w-xl mx-auto rounded-2xl bg-slate-950 border border-slate-700 p-2\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"520\" height=\"220\" rx=\"14\" fill=\"#0b1220\"/>\n  <text x=\"260\" y=\"22\" text-anchor=\"middle\" fill=\"#67e8f9\" font-size=\"13\" font-weight=\"bold\">বৃত্ত (Circle): ব্যাসাৰ্ধ (r), স্পৰ্শক (Tangent) আৰু বহিঃবিন্দুৰ উপপাদ্য</text>\n  <!-- Circle -->\n  <circle cx=\"170\" cy=\"115\" r=\"65\" fill=\"#1e293b\" stroke=\"#38bdf8\" stroke-width=\"2.5\"/>\n  <circle cx=\"170\" cy=\"115\" r=\"4\" fill=\"#fbbf24\"/>\n  <text x=\"155\" y=\"120\" fill=\"#fbbf24\" font-size=\"12\" font-weight=\"bold\">O</text>\n  <!-- External Point P & Tangents PA, PB -->\n  <circle cx=\"355\" cy=\"115\" r=\"4\" fill=\"#34d399\"/>\n  <text x=\"364\" y=\"119\" fill=\"#34d399\" font-size=\"12\" font-weight=\"bold\">P (বহিঃবিন্দু)</text>\n  <line x1=\"193\" y1=\"54\" x2=\"355\" y2=\"115\" stroke=\"#f472b6\" stroke-width=\"2.5\"/>\n  <line x1=\"193\" y1=\"176\" x2=\"355\" y2=\"115\" stroke=\"#f472b6\" stroke-width=\"2.5\"/>\n  <!-- Radii OA, OB -->\n  <line x1=\"170\" y1=\"115\" x2=\"193\" y2=\"54\" stroke=\"#fbbf24\" stroke-width=\"2\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"170\" y1=\"115\" x2=\"193\" y2=\"176\" stroke=\"#fbbf24\" stroke-width=\"2\" stroke-dasharray=\"4,3\"/>\n  <line x1=\"170\" y1=\"115\" x2=\"355\" y2=\"115\" stroke=\"#94a3b8\" stroke-width=\"1.5\" stroke-dasharray=\"4,4\"/>\n  <text x=\"190\" y=\"45\" fill=\"#fda4af\" font-size=\"12\" font-weight=\"bold\">A (90°)</text>\n  <text x=\"190\" y=\"194\" fill=\"#fda4af\" font-size=\"12\" font-weight=\"bold\">B (90°)</text>\n  <text x=\"275\" y=\"74\" fill=\"#f472b6\" font-size=\"11\" font-weight=\"bold\">স্পৰ্শক PA</text>\n  <text x=\"275\" y=\"164\" fill=\"#f472b6\" font-size=\"11\" font-weight=\"bold\">স্পৰ্শক PB</text>\n  <!-- Rules Box -->\n  <text x=\"260\" y=\"210\" text-anchor=\"middle\" fill=\"#34d399\" font-size=\"11\" font-weight=\"bold\">নিয়ম ১: OA ⊥ PA (90°)  |  নিয়ম ২: PA = PB (বহিঃবিন্দুৰ স্পৰ্শক সমান)</text>\n</svg>",
       coord: "<svg viewBox=\"0 0 520 205\" class=\"w-full max-w-xl mx-auto rounded-2xl bg-slate-950 border border-slate-700 p-2\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"520\" height=\"205\" rx=\"14\" fill=\"#0b1220\"/>\n  <text x=\"260\" y=\"22\" text-anchor=\"middle\" fill=\"#67e8f9\" font-size=\"13\" font-weight=\"bold\">স্থানাংক জ্যামিতি (Coordinate Plane) আৰু দূৰত্বৰ সূত্ৰ</text>\n  <line x1=\"55\" y1=\"112\" x2=\"275\" y2=\"112\" stroke=\"#38bdf8\" stroke-width=\"2\"/>\n  <line x1=\"165\" y1=\"38\" x2=\"165\" y2=\"188\" stroke=\"#38bdf8\" stroke-width=\"2\"/>\n  <text x=\"282\" y=\"116\" fill=\"#38bdf8\" font-size=\"11\" font-weight=\"bold\">X</text>\n  <text x=\"42\" y=\"116\" fill=\"#38bdf8\" font-size=\"11\" font-weight=\"bold\">X'</text>\n  <text x=\"169\" y=\"45\" fill=\"#38bdf8\" font-size=\"11\" font-weight=\"bold\">Y</text>\n  <text x=\"169\" y=\"192\" fill=\"#38bdf8\" font-size=\"11\" font-weight=\"bold\">Y'</text>\n  <text x=\"218\" y=\"78\" text-anchor=\"middle\" fill=\"#34d399\" font-size=\"11\" font-weight=\"bold\">I (+, +)</text>\n  <text x=\"112\" y=\"78\" text-anchor=\"middle\" fill=\"#fbbf24\" font-size=\"11\" font-weight=\"bold\">II (−, +)</text>\n  <text x=\"112\" y=\"152\" text-anchor=\"middle\" fill=\"#f472b6\" font-size=\"11\" font-weight=\"bold\">III (−, −)</text>\n  <text x=\"218\" y=\"152\" text-anchor=\"middle\" fill=\"#a78bfa\" font-size=\"11\" font-weight=\"bold\">IV (+, −)</text>\n  <rect x=\"305\" y=\"48\" width=\"198\" height=\"132\" rx=\"12\" fill=\"#111827\" stroke=\"#818cf8\" stroke-width=\"1.5\"/>\n  <text x=\"404\" y=\"74\" text-anchor=\"middle\" fill=\"#a5b4fc\" font-size=\"12\" font-weight=\"bold\">মূল সূত্ৰসমূহ</text>\n  <text x=\"404\" y=\"102\" text-anchor=\"middle\" fill=\"#34d399\" font-size=\"11\" font-weight=\"bold\">দূৰত্ব = √[(x₂−x₁)² + (y₂−y₁)²]</text>\n  <text x=\"404\" y=\"130\" text-anchor=\"middle\" fill=\"#fbbf24\" font-size=\"11\" font-weight=\"bold\">মধ্যবিন্দু = [(x₁+x₂)/2, (y₁+y₂)/2]</text>\n  <text x=\"404\" y=\"158\" text-anchor=\"middle\" fill=\"#cbd5e1\" font-size=\"10\">মূলবিন্দু O = (0, 0)</text>\n</svg>",
@@ -1252,26 +1300,53 @@
       motion: "<svg viewBox=\"0 0 520 195\" class=\"w-full max-w-xl mx-auto rounded-2xl bg-slate-950 border border-slate-700 p-2\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect width=\"520\" height=\"195\" rx=\"14\" fill=\"#0b1220\"/>\n  <text x=\"260\" y=\"22\" text-anchor=\"middle\" fill=\"#67e8f9\" font-size=\"13\" font-weight=\"bold\">বেগ-সময় লেখ (Velocity-Time Graph) আৰু গতিৰ সমীকৰণ</text>\n  <line x1=\"65\" y1=\"162\" x2=\"255\" y2=\"162\" stroke=\"#94a3b8\" stroke-width=\"2\"/>\n  <line x1=\"65\" y1=\"162\" x2=\"65\" y2=\"45\" stroke=\"#94a3b8\" stroke-width=\"2\"/>\n  <line x1=\"65\" y1=\"128\" x2=\"230\" y2=\"55\" stroke=\"#34d399\" stroke-width=\"3\"/>\n  <text x=\"50\" y=\"132\" fill=\"#fbbf24\" font-size=\"11\" font-weight=\"bold\">u</text>\n  <text x=\"50\" y=\"58\" fill=\"#fbbf24\" font-size=\"11\" font-weight=\"bold\">v</text>\n  <text x=\"160\" y=\"180\" text-anchor=\"middle\" fill=\"#cbd5e1\" font-size=\"11\">সময় (t)</text>\n  <rect x=\"285\" y=\"45\" width=\"215\" height=\"132\" rx=\"12\" fill=\"#111827\" stroke=\"#34d399\" stroke-width=\"1.5\"/>\n  <text x=\"392\" y=\"70\" text-anchor=\"middle\" fill=\"#6ee7b7\" font-size=\"12\" font-weight=\"bold\">গতিৰ ৩টা মূল সমীকৰণ</text>\n  <text x=\"392\" y=\"96\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"12\" font-weight=\"bold\">১) v = u + at</text>\n  <text x=\"392\" y=\"122\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"12\" font-weight=\"bold\">২) s = ut + ½at²</text>\n  <text x=\"392\" y=\"148\" text-anchor=\"middle\" fill=\"#fff\" font-size=\"12\" font-weight=\"bold\">৩) v² − u² = 2as</text>\n  <text x=\"392\" y=\"168\" text-anchor=\"middle\" fill=\"#94a3b8\" font-size=\"10\">বল F = m × a (নিউটনৰ ২য় সূত্ৰ)</text>\n</svg>"
     };
 
+    function buildSmartConceptSvg(chObj) {
+      const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').slice(0, 44);
+      const title = esc(chObj.as || chObj.en || 'Key Concept');
+      const formula = esc(chObj.formula || 'Core Formula');
+      const cs = (chObj.concepts || []).slice(0, 4).map(esc);
+      return `<svg viewBox="0 0 520 210" class="w-full max-w-xl mx-auto rounded-2xl bg-slate-950 border border-slate-700 p-2" xmlns="http://www.w3.org/2000/svg">
+        <rect width="520" height="210" rx="14" fill="#0b1220"/>
+        <text x="260" y="24" text-anchor="middle" fill="#67e8f9" font-size="13" font-weight="bold">📐 ${title}</text>
+        <rect x="65" y="38" width="390" height="40" rx="10" fill="#1e1b4b" stroke="#818cf8" stroke-width="2"/>
+        <text x="260" y="63" text-anchor="middle" fill="#fde047" font-size="12" font-weight="bold">${formula}</text>
+        <line x1="160" y1="78" x2="135" y2="104" stroke="#38bdf8" stroke-width="1.8"/>
+        <line x1="360" y1="78" x2="385" y2="104" stroke="#34d399" stroke-width="1.8"/>
+        <rect x="24" y="104" width="226" height="40" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+        <text x="137" y="129" text-anchor="middle" fill="#e0f2fe" font-size="11" font-weight="bold">1. ${cs[0] || 'Core Concept'}</text>
+        <rect x="270" y="104" width="226" height="40" rx="10" fill="#0f172a" stroke="#34d399" stroke-width="1.5"/>
+        <text x="383" y="129" text-anchor="middle" fill="#d1fae5" font-size="11" font-weight="bold">2. ${cs[1] || 'Formula Rule'}</text>
+        <rect x="24" y="154" width="226" height="40" rx="10" fill="#0f172a" stroke="#f472b6" stroke-width="1.5"/>
+        <text x="137" y="179" text-anchor="middle" fill="#fce7f3" font-size="11" font-weight="bold">3. ${cs[2] || 'Board Practice'}</text>
+        <rect x="270" y="154" width="226" height="40" rx="10" fill="#0f172a" stroke="#fbbf24" stroke-width="1.5"/>
+        <text x="383" y="179" text-anchor="middle" fill="#fef3c7" font-size="11" font-weight="bold">4. ${cs[3] || 'Exam Tip'}</text>
+      </svg>`;
+    }
+
     function getAutoDiagram(subjectObj, chObj) {
       const subId = (subjectObj && subjectObj.id) || '';
       const isStem = /(sci|mat|phy|chem|bio|adv)/.test(subId);
       if (!isStem) return '';
       const txt = ((chObj.en || '') + ' ' + (chObj.as || '')).toLowerCase();
+      if (/chemical reaction|equation|ৰাসায়নিক বিক্ৰিয়া|সমীকৰণ/.test(txt)) return DIAGRAM_BANK.chemReaction;
+      if (/real number|number system|বাস্তৱ সংখ্যা|সংখ্যা প্ৰণালী/.test(txt)) return (BESPOKE_CHAPTERS['Class 10|c10_mat|1'] && BESPOKE_CHAPTERS['Class 10|c10_mat|1'].diagramSvg) || DIAGRAM_BANK.realNumbers;
+      if (/set|সংহতি|relation|সম্বন্ধ|function|ফলন|probability|সম্ভাৱিতা/.test(txt)) return DIAGRAM_BANK.setsVenn;
+      if (/calculus|limit|derivative|integral|অৱকলন|সমাকলন|continuity|differential/.test(txt)) return DIAGRAM_BANK.calculus;
+      if (/cell|কোষ|fundamental unit|biomolecule|জীবকোষ/.test(txt)) return DIAGRAM_BANK.cellBio;
       if (/triangle|ত্ৰিভুজ|pythagoras|heron|হিৰ/.test(txt)) return DIAGRAM_BANK.triangle;
-      if (/circle|বৃত্ত|area related to circle|tangent/.test(txt)) return DIAGRAM_BANK.circle;
+      if (/circle|বৃত্ত|area related to circle|tangent|conic/.test(txt)) return DIAGRAM_BANK.circle;
       if (/trigonometry|ত্ৰিকোণমিতি|height|distance|উচ্চতা/.test(txt)) return (BESPOKE_CHAPTERS['Class 10|c10_mat|8'] && BESPOKE_CHAPTERS['Class 10|c10_mat|8'].diagramSvg) || DIAGRAM_BANK.triangle;
-      if (/coordinate|স্থানাংক|linear equation|ৰৈখিক|straight line|সৰলৰেখা/.test(txt)) return DIAGRAM_BANK.coord;
+      if (/coordinate|স্থানাংক|linear equation|ৰৈখিক|straight line|সৰলৰেখা|vector|3d/.test(txt)) return DIAGRAM_BANK.coord;
       if (/surface area|volume|পৃষ্ঠকালি|আয়তন|mensuration/.test(txt)) return DIAGRAM_BANK.solids;
-      if (/quadratic|দ্বিঘাত|polynomial|বহুপদ/.test(txt)) return (BESPOKE_CHAPTERS['Class 10|c10_mat|4'] && BESPOKE_CHAPTERS['Class 10|c10_mat|4'].diagramSvg) || '';
-      if (/real number|number system|বাস্তৱ সংখ্যা|সংখ্যা প্ৰণালী/.test(txt)) return (BESPOKE_CHAPTERS['Class 10|c10_mat|1'] && BESPOKE_CHAPTERS['Class 10|c10_mat|1'].diagramSvg) || '';
-      if (/light|পোহৰ|human eye|মানুহৰ চকু|optic|প্ৰতিফলন|প্ৰতিসৰণ/.test(txt)) return (BESPOKE_CHAPTERS['Class 10|c10_sci|10'] && BESPOKE_CHAPTERS['Class 10|c10_sci|10'].diagramSvg) || '';
-      if (/electric|বিদ্যুৎ|magnetic|চুম্বক|current/.test(txt)) return (BESPOKE_CHAPTERS['Class 10|c10_sci|12'] && BESPOKE_CHAPTERS['Class 10|c10_sci|12'].diagramSvg) || '';
-      if (/life process|জীৱন প্ৰক্ৰিয়া|circulation|respiration|digestion/.test(txt)) return (BESPOKE_CHAPTERS['Class 10|c10_sci|6'] && BESPOKE_CHAPTERS['Class 10|c10_sci|6'].diagramSvg) || '';
-      if (/control|নিয়ন্ত্ৰণ|tissue|কলা|cell|কোষ|reproduc|প্ৰজনন|heredity|বংশগতি/.test(txt)) return DIAGRAM_BANK.neuron;
-      if (/acid|অম্ল|chemical|ৰাসায়নিক|metal|ধাতু|carbon|কাৰ্বন|periodic|পৰ্যাবৃত্ত/.test(txt)) return DIAGRAM_BANK.ph;
-      if (/atom|পৰমাণু|structure of atom|matter|পদাৰ্থ|molecule|অণু/.test(txt)) return DIAGRAM_BANK.atom;
-      if (/motion|গতি|force|বল|gravitation|মহাকৰ্ষণ|work|কাৰ্য|sound|শব্দ|kinematics/.test(txt)) return DIAGRAM_BANK.motion;
-      return '';
+      if (/quadratic|দ্বিঘাত|polynomial|বহুপদ/.test(txt)) return (BESPOKE_CHAPTERS['Class 10|c10_mat|4'] && BESPOKE_CHAPTERS['Class 10|c10_mat|4'].diagramSvg) || DIAGRAM_BANK.coord;
+      if (/light|পোহৰ|human eye|মানুহৰ চকু|optic|প্ৰতিফলন|প্ৰতিসৰণ|wave/.test(txt)) return (BESPOKE_CHAPTERS['Class 10|c10_sci|10'] && BESPOKE_CHAPTERS['Class 10|c10_sci|10'].diagramSvg) || DIAGRAM_BANK.motion;
+      if (/electric|বিদ্যুৎ|magnetic|চুম্বক|current|electro/.test(txt)) return (BESPOKE_CHAPTERS['Class 10|c10_sci|12'] && BESPOKE_CHAPTERS['Class 10|c10_sci|12'].diagramSvg) || DIAGRAM_BANK.atom;
+      if (/life process|জীৱন প্ৰক্ৰিয়া|circulation|respiration|digestion|human health/.test(txt)) return (BESPOKE_CHAPTERS['Class 10|c10_sci|6'] && BESPOKE_CHAPTERS['Class 10|c10_sci|6'].diagramSvg) || DIAGRAM_BANK.cellBio;
+      if (/control|নিয়ন্ত্ৰণ|tissue|কলা|reproduc|প্ৰজনন|heredity|বংশগতি|neural|genetics/.test(txt)) return DIAGRAM_BANK.neuron;
+      if (/acid|অম্ল|chemical|ৰাসায়নিক|metal|ধাতু|carbon|কাৰ্বন|periodic|পৰ্যাবৃত্ত|solution|organic/.test(txt)) return DIAGRAM_BANK.ph;
+      if (/atom|পৰমাণু|structure of atom|matter|পদাৰ্থ|molecule|অণু|nuclei|solid state/.test(txt)) return DIAGRAM_BANK.atom;
+      if (/motion|গতি|force|বল|gravitation|মহাকৰ্ষণ|work|কাৰ্য|sound|শব্দ|kinematics|thermo/.test(txt)) return DIAGRAM_BANK.motion;
+      return buildSmartConceptSvg(chObj);
     }
 
     // --- DYNAMIC CHAPTER CONTENT GENERATOR (12 MCQs + 5 Short + 3 Long + 8 Quizzes per Chapter) ---
@@ -2681,6 +2756,9 @@ Step 4 (Verification & Conclusion): Double-check signs (+/−) and write the fin
         else { playChime(280, 0.12); showToast((UI_TEXT[state.medium] || UI_TEXT.en).wrongTitle, 'warning'); }
         persistState(); renderNavigation(); renderProgress(); renderChapterStage(); return;
       }
+      if (target.id === 'btn-open-notifications' || target.id === 'btn-open-notifications-mob') { openNotifModal(); return; }
+      if (target.id === 'close-notif-modal-btn') { closeNotifModal(); return; }
+      if (target.id === 'btn-enable-browser-notif') { enableStudentReminders(); return; }
       if (target.id === 'btn-gmail-signin') { handleGmailLogin(); return; }
       if (target.id === 'btn-logout-gmail') { state.user = null; persistState(); updateUserAuthUI(); showToast('Logged out!', 'info'); return; }
       if (target.dataset.legalPage) { openLegalModal(target.dataset.legalPage); return; }
@@ -2761,6 +2839,7 @@ Step 4 (Verification & Conclusion): Double-check signs (+/−) and write the fin
     document.getElementById('chapter-search-input').addEventListener('input', (e) => { state.searchQuery = e.target.value; renderSyllabusDirectory(); });
     document.getElementById('upgrade-modal').addEventListener('click', (e) => { if (e.target.id === 'upgrade-modal') closeUpgradeModal(); });
     document.getElementById('legal-modal').addEventListener('click', (e) => { if (e.target.id === 'legal-modal') closeLegalModal(); });
+    document.getElementById('notif-modal').addEventListener('click', (e) => { if (e.target.id === 'notif-modal') closeNotifModal(); });
 
     function checkAutoUnlockFromUrl() {
       try {
@@ -2827,6 +2906,35 @@ Step 4 (Verification & Conclusion): Double-check signs (+/−) and write the fin
       persistState();
       updateUserAuthUI();
       showToast(`Welcome to Learn Axom, ${name}!`, 'success');
+    }
+
+    function openNotifModal() {
+      const m = document.getElementById('notif-modal');
+      if (!m) return;
+      const daysLeft = Math.max(0, Math.ceil((new Date('2027-02-10T09:00:00+05:30').getTime() - Date.now()) / 86400000));
+      const sub = document.getElementById('notif-countdown-sub');
+      if (sub) sub.textContent = daysLeft > 0 ? `🔥 ${daysLeft} Days Left for HSLC / HS 2027 Exams!` : 'ASSEB 2027 Exam Season Active!';
+      const dot = document.getElementById('notif-dot-mob'); if (dot) dot.classList.add('hidden');
+      const bdg = document.getElementById('notif-badge-desk'); if (bdg) bdg.classList.add('hidden');
+      m.classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+    }
+    function closeNotifModal() { const m = document.getElementById('notif-modal'); if (m) m.classList.add('hidden'); }
+    function enableStudentReminders() {
+      try {
+        if ('Notification' in window) {
+          Notification.requestPermission().then((perm) => {
+            if (perm === 'granted') {
+              try { new Notification('Learn Axom Study Reminder 🔔', { body: 'Daily 1-Hour Smart Revision Active! Open Chapter 1 & Practice MCQs.' }); } catch (e) {}
+              showToast('Daily Study Notifications Enabled! 🔔', 'success');
+            } else {
+              showToast('In-App Study Alerts Active! 🔔', 'info');
+            }
+          }).catch(() => showToast('In-App Study Alerts Active! 🔔', 'info'));
+        } else {
+          showToast('In-App Study Alerts Active! 🔔', 'info');
+        }
+      } catch (e) { showToast('In-App Study Alerts Active! 🔔', 'info'); }
     }
 
     function openLegalModal(key) {

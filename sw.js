@@ -1,4 +1,4 @@
-const CACHE_NAME = 'learn-axom-v79';
+const CACHE_NAME = 'learn-axom-v80';
 const CORE_ASSETS = ['./', './index.html', './manifest.json'];
 
 self.addEventListener('install', (event) => {
